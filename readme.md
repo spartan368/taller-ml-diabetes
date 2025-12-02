@@ -9,13 +9,16 @@ Se entrenaron y evaluaron dos modelos de clasificación: Regresión Logística y
 - **Recall del Modelo Final (Random Forest): 0.87**
 - **Falsos Negativos del Modelo Final: 1594**
 
+*Para un análisis detallado del proceso de selección, la exploración de datos y los resultados completos, por favor consulte el notebook en `reports/ANALYSIS.ipynb`.*
+
 ## Estructura del Proyecto
 
-- `diabetes_dataset.csv`: El conjunto de datos original utilizado.
-- `leerdataset.py`: Script inicial para la exploración y análisis de datos (EDA).
-- `train_model.py`: Script principal que contiene el preprocesamiento, entrenamiento, evaluación y comparación de modelos.
-- `modelo_diabetes_rf.joblib`: El pipeline final del modelo Random Forest, guardado y listo para ser utilizado.
-- `requirements.txt`: (Lo crearemos en el siguiente paso) Archivo que lista las dependencias del proyecto.
+- `data/diabetes_dataset.csv`: El conjunto de datos original utilizado.
+- `src/train_model.py`: Script principal que contiene el preprocesamiento, entrenamiento, evaluación y comparación de modelos.
+- `models/modelo_diabetes_rf.joblib`: El pipeline final del modelo Random Forest, guardado y listo para ser utilizado.
+- `reports/ANALYSIS.ipynb`: Jupyter Notebook con el análisis exploratorio de datos (EDA), visualizaciones y conclusiones del proyecto.
+- `requirements.txt`: Archivo que lista todas las dependencias de Python para la reproducibilidad del entorno.
+- `.gitignore`: Archivo de configuración que le indica a Git qué archivos y carpetas ignorar.
 
 ## ¿Cómo Ejecutar este Proyecto?
 
@@ -24,8 +27,27 @@ Se entrenaron y evaluaron dos modelos de clasificación: Regresión Logística y
 - Git
 
 ### 2. Configuración del Entorno
-Clona este repositorio y crea un entorno virtual:
+Clona este repositorio en tu máquina local y crea un entorno virtual:
+
 ```bash
-git clone <URL_DE_TU_REPOSITORIO_EN_GITHUB>
-cd <NOMBRE_DEL_REPOSITORIO>
+git clone https://github.com/spartan368/taller-ml-diabetes.git
+cd taller-ml-diabetes
 python -m venv venv
+
+## Activa el entorno:
+
+    En Windows (CMD): venv\Scripts\activate
+
+    En Mac/Linux: source venv/bin/activate
+### 3. Instalar Dependencias   
+-Instala todas las librerías necesarias con el siguiente comando
+
+pip install -r requirements.txt
+
+### 4.Ejecutar el Proyecto
+
+Para ver el análisis completo, abre el proyecto en Visual Studio Code y explora el notebook reports/ANALYSIS.ipynb.
+
+Para re-entrenar el modelo desde cero, puedes ejecutar el script principal desde la terminal (asegúrate de estar en la carpeta raíz del proyecto taller-ml-diabetes):
+
+python src/train_model.py

@@ -19,15 +19,13 @@ df = pd.read_csv('../data/diabetes_dataset.csv')
 # Nuestro objetivo 'y' es predecir si alguien fue diagnosticado con diabetes (1) o no (0).
 y = df['diagnosed_diabetes']
 # Nuestras características 'X' son todas las columnas EXCEPTO el objetivo y la etapa de diabetes,
-# que es muy similar al objetivo y podría darnos una pista "injusta".
 X = df.drop(columns=['diagnosed_diabetes', 'diabetes_stage'])
 
 
 # %%
 # 3. Dividir los datos en entrenamiento y prueba
 # Usaremos 80% para entrenar y 20% para probar.
-# stratify=y asegura que la proporción de 0s y 1s sea la misma en ambos conjuntos.
-# random_state=42 asegura que la división sea siempre la misma (reproducibilidad).
+
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
@@ -43,7 +41,6 @@ print(f"Tamaño de X_test: {X_test.shape}")
 categorical_features = X.select_dtypes(include=['object']).columns
 
 # Creamos un 'transformador' que aplicará OneHotEncoding a las columnas categóricas
-# y dejará el resto de columnas (las numéricas) sin tocar ('passthrough').
 preprocessor = ColumnTransformer(
     transformers=[
         ('cat', OneHotEncoder(handle_unknown='ignore'), categorical_features)
@@ -51,8 +48,6 @@ preprocessor = ColumnTransformer(
     remainder='passthrough'
 )
 
-# Por ahora, nuestro pipeline solo contendrá el paso de preprocesamiento.
-# Más adelante, añadiremos el modelo aquí mismo.
 pipeline = Pipeline(steps=[('preprocessor', preprocessor)])
 
 print("\nPipeline de preprocesamiento creado exitosamente.")
@@ -92,7 +87,6 @@ y_pred = model_pipeline.predict(X_test)
 
 # 2. Imprimir el reporte de clasificación
 # Aquí veremos Precision, Recall y F1-score para cada clase (0 y 1).
-# ¡Nos fijaremos especialmente en el 'recall' de la clase 1!
 print("\n--- Reporte de Clasificación ---")
 print(classification_report(y_test, y_pred))
 
@@ -146,14 +140,14 @@ from sklearn.metrics import precision_recall_curve, f1_score
 import numpy as np
 
 # 1. Obtener las probabilidades de predicción para la clase positiva (diabetes)
-# predict_proba nos da la probabilidad para cada clase, nos interesa la segunda columna [:, 1]
+
 y_probs_rf = rf_pipeline.predict_proba(X_test)[:, 1]
 
 # 2. Calcular la curva de precisión-recall
 precisions, recalls, thresholds = precision_recall_curve(y_test, y_probs_rf)
 
 # 3. Encontrar el umbral que maximiza el F1-score
-# Excluimos el último valor para evitar división por cero
+
 f1_scores = (2 * precisions * recalls) / (precisions + recalls)
 # np.nanargmax nos da el índice del F1-score más alto
 best_threshold_idx = np.nanargmax(f1_scores[:-1])
@@ -183,7 +177,7 @@ plt.show()
 import joblib
 
 # Guardamos nuestro mejor pipeline (el de Random Forest original) en un archivo.
-# Este archivo ahora contiene todo nuestro trabajo: el preprocesador y el modelo entrenado.
+
 nombre_archivo_modelo = '../models/modelo_diabetes_rf.joblib'
 joblib.dump(rf_pipeline, nombre_archivo_modelo)
 
